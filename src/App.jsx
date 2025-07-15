@@ -1,16 +1,12 @@
-import { useState } from 'react'
-
-import './App.css'
+import React from 'react';
+import AppRouter from './router/AppRouter';
 
 function App() {
-
   return (
-<div>
-  <p className='text-red-300'>
-    WABA PORTAL
-  </p>
-</div>
-  )
+    <div className="App">
+        <AppRouter />
+    </div>
+  );
 }
 
-export default App
+export default App;
