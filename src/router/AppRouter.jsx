@@ -1,21 +1,23 @@
 import React from "react";
-import {
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom"
-import Layout from "../layout/Layout"
-import Dashboard from "../pages/dashboard/Dashboard"
-import Organizations from "../pages/organizations/Organizations"
-import Users from "../pages/users/Users"
-import Billing from "../pages/billing/Billing"
-import SupportDesk from "../pages/supportDesk/SupportDesk"
-import Team from "../pages/team/Team"
-import Roles from "../pages/roles/Roles"
-import SubscriptionPlans from "../pages/subscriptionPlans/SubscriptionPlans"
-import Faqs from "../pages/Faqs/Faqs"
-import Reviews from "../pages/reviews/Reviews"
-import Settings from "../pages/settings/Settings"
+import { Routes, Route, Navigate } from "react-router-dom";
+import Layout from "../layout/Layout";
+import Dashboard from "../pages/dashboard/Dashboard";
+import Organizations from "../pages/organizations/Organizations";
+import Users from "../pages/users/Users";
+import Billing from "../pages/billing/Billing";
+import SupportDesk from "../pages/supportDesk/SupportDesk";
+import Team from "../pages/team/Team";
+import Roles from "../pages/roles/Roles";
+import CreateRole from "../pages/roles/CreateRole";
+import SubscriptionPlans from "../pages/subscriptionPlans/SubscriptionPlans";
+import Faqs from "../pages/Faqs/Faqs";
+import Reviews from "../pages/reviews/Reviews";
+import Settings from "../pages/settings/Settings";
+import TicketDetails from "../pages/supportDesk/TicketDetails";
+import Login from "../Auth/Login";
+import Reset from "../Auth/Reset";
+import Logon from "../Auth/Logon";
+
 
 const AppRouter = () => {
   return (
@@ -27,8 +29,10 @@ const AppRouter = () => {
         <Route path="users" element={<Users />} />
         <Route path="billing" element={<Billing />} />
         <Route path="support-desk" element={<SupportDesk />} />
+        <Route path="support-desk/ticket/:id" element={<TicketDetails />} />
         <Route path="team" element={<Team />} />
         <Route path="roles" element={<Roles />} />
+        <Route path="roles/create" element={<CreateRole />} />
         <Route path="subscription-plans" element={<SubscriptionPlans />} />
         <Route path="faqs" element={<Faqs />} />
         <Route path="reviews" element={<Reviews />} />
@@ -36,7 +40,11 @@ const AppRouter = () => {
       </Route>
       {/* Redirect any unknown routes to /dashboard */}
       {/* <Route path="/" element={<Navigate to="/dashboard" replace />} /> */}
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      {/* <Route path="*" element={<Navigate to="/login" replace />} /> */}
+      <Route path="login" element={<Login />} />
+      <Route path="logon" element={<Logon />} />
+      <Route path="reset" element={<Reset />} />
+      {/* Catch-all route to redirect to login if no match found */}
     </Routes>
   );
 };

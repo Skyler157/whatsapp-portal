@@ -1,16 +1,11 @@
-import {
-  ArrowUpRight,
-  ArrowUpRightFromSquare,
-  CalendarDays,
-} from "lucide-react";
+import { ArrowUpRight, CalendarDays, CircleDollarSignIcon, DollarSign, DollarSignIcon, MessageCircle, MessageCircleIcon, SquareArrowOutUpRightIcon, Terminal, Ticket, TicketPercent, TicketsIcon, UsersRound } from "lucide-react";
 import DashChart from "../../components/DashChart";
 import { RiWhatsappFill } from "react-icons/ri";
-import { TbArrowWaveRightUp, TbArrowZigZag } from "react-icons/tb";
 
 const Dashboard = () => {
   return (
-    <div className="p-6 mx-40 space-y-6">
-      <div className="text-xl font-semibold">Dashboard</div>
+    <div className="px-6 py-10 space-y-6 max-w-7xl mx-auto">
+      <div className="text-2xl">Dashboard</div>
       <div className="text-xl">Welcome back, Netanyahu 👋</div>
 
       <div className="flex space-x-4 mt-4">
@@ -23,24 +18,67 @@ const Dashboard = () => {
       </div>
 
       <div className="grid grid-cols-4 gap-4 mt-6">
-        {[
-          { label: "Total Revenue", count: 12 },
-          { label: "Active Users", count: 23 },
-          { label: "Open Tickets", count: 12 },
-          { label: "Total Messages", count: 27 },
-        ].map((stat, idx) => (
-          <div key={idx} className="bg-white p-4 rounded-xl text-left">
-            <div className="text-sm text-gray-500">{stat.label}</div>
-            <div className="text-lg font-semibold text-gray-600">
-              {stat.count}
+        <div className="bg-white p-1 rounded-xl flex justify-between items-center">
+          <div className="text-left">
+            <div className="text-gray-800">Total Revenue</div>
+            <div className="text-xl font-semibold text-gray-800">0.05</div>
+            <div className="mt-2 underline cursor-pointer flex items-center space-x-1">
+              <span>View All</span>
+              <ArrowUpRight
+                size={15}
+                className="hover:translate-x-1 transition-transform duration-500"
+              />
             </div>
-            <div className="mt-2 text-[#5857A1] text-xs underline cursor-pointer">
-              {/* View {stat.label} */}
-              View All
-            </div>
-            <ArrowUpRight size={15} className=""/>
           </div>
-        ))}
+          <img
+            src="https://ik.imagekit.io/zdwzhygxj/increase_14618500.png"
+            className="text-[#5956A1] bg-gray-200 p-1 w-12 rounded-full"
+          />
+        </div>
+        <div className="bg-white p-1 rounded-xl flex justify-between items-center">
+          <div className="text-left">
+            <div className="text-gray-800">Active Users</div>
+            <div className="text-xl font-semibold text-gray-800">15</div>
+            <div className="mt-2 underline cursor-pointer flex items-center space-x-1">
+              <span>View All</span>
+              <ArrowUpRight
+                size={15}
+                className="hover:translate-x-1 transition-transform duration-500"
+              />
+            </div>
+          </div>
+          <img
+            src="https://ik.imagekit.io/zdwzhygxj/increase_14618500.png"
+            className="text-[#5956A1] bg-gray-200 p-1 w-12 rounded-full"
+          />
+        </div>
+        <div className="bg-white p-1 rounded-xl flex justify-between items-center">
+          <div className="text-left">
+            <div className="text-gray-800">Open Tickets</div>
+            <div className="text-xl font-semibold text-gray-800">2</div>
+            <div className="mt-2 underline cursor-pointer flex items-center space-x-1">
+              <span>View All</span>
+              <ArrowUpRight
+                size={15}
+                className="hover:translate-x-1 transition-transform duration-500"
+              />
+            </div>
+          </div>
+          <img
+            src="https://ik.imagekit.io/zdwzhygxj/increase_14618500.png"
+            className="text-[#5956A1] bg-gray-200 p-1 w-12 rounded-full"
+          />
+        </div>
+        <div className="bg-white p-1 rounded-xl flex justify-between items-center">
+          <div className="text-left">
+            <div className="text-gray-800">Total Messages</div>
+            <div className="text-xl font-semibold text-gray-600">29835</div>
+          </div>
+          <img
+            src="https://ik.imagekit.io/zdwzhygxj/increase_14618500.png"
+            className="text-[#5956A1] bg-gray-200 p-1 w-12 rounded-full"
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-3 gap-4 mt-6 py-9">
@@ -52,40 +90,19 @@ const Dashboard = () => {
           <div className="bg-white p-4 rounded-xl shadow-md">
             <div className="flex justify-between items-center">
               <div>
-                <div className="text-sm font-semibold">Active Subscription</div>
-                <div className="text-xs text-gray-500">
-                  Your subscription expires on 2025-03-01 06:09:15
+                <div className="font-semibold">Recent Transactions</div>
+                <div className=" text-gray-800">
+                  Below are your most recent transactions
+                </div>
+                <div className="mt-2 underline cursor-pointer flex items-center space-x-1">
+                  {/* View {stat.label} */}
+                  <span>View All</span>
+                  <ArrowUpRight
+                    size={13}
+                    className="hover:translate-x-1  duration-500"
+                  />
                 </div>
               </div>
-              <CalendarDays className="text-[#5857A1]" />
-            </div>
-          </div>
-
-          <div className="bg-white p-4 rounded-xl shadow-md">
-            <div className="flex justify-between items-center">
-              <div>
-                <div className="text-sm font-semibold">Setup Whatsapp</div>
-                <div className="text-xs text-gray-500">
-                  Setup your whatsapp API to start using your instance.
-                </div>
-              </div>
-              <RiWhatsappFill size={30} className="text-green-500" />
-            </div>
-            <button className="mt-2 bg-green-500 text-white px-3 py-1 rounded-md text-sm flex">
-              Setup Whatsapp <div className="hover:translate-x-1 px-1">→</div>
-            </button>
-          </div>
-
-          <div className="bg-white p-4 rounded-xl shadow-md">
-            <div className="text-sm font-semibold mb-1">Campaigns</div>
-            <div className="text-xs text-gray-500 mb-2">
-              Below are your outgoing or scheduled campaigns
-            </div>
-            <div className="text-center text-xs text-gray-400 border-slate-500 border-2 border-dotted pb-4">
-              You do not have any outgoing or scheduled campaigns.
-              <button className="mt-2 bg-[#5857A1] text-white px-3 py-1 rounded-md text-sm mx-auto hover:bg-[#46448a]">
-                Create Campaign
-              </button>
             </div>
           </div>
         </div>

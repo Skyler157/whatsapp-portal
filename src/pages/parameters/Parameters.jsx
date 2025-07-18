@@ -2,9 +2,8 @@ import React from "react";
 
 const Parameters = () => {
   return (
-    <div>
-      <h1>Parameters Page</h1>
-      <p>This is a placeholder for the Parameters component.</p>
+    <div className="p-6 space-y-6 max-w-7xl mx-auto">
+      <div className="text-xl font-semibold">Parameters</div>
     </div>
   );
 };

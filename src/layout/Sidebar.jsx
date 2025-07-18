@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logo from "../assets/side-logo.png";
+import logo from "../assets/logo.png";
 import {
   RiBuilding2Line,
   RiHomeLine,
@@ -92,7 +92,10 @@ const Sidebar = () => {
           icon={<MdSupportAgent size={20} />}
           label="Support Desk"
           to="/support-desk"
-          active={activePath === "/support-desk"}
+          active={
+            activePath === "/support-desk" ||
+            activePath.startsWith("/support-desk/ticket")
+          }
         />
         <SidebarLink
           icon={<RiTeamLine size={20} />}
