@@ -249,7 +249,7 @@ const Users = () => {
                         className="w-full border border-gray-300 rounded px-3 py-2"
                         required
                       />
-                    </div>
+                    </div>WANN
                     <div>
                       <label
                         className="block mb-1 font-semibold"
@@ -374,7 +374,10 @@ const Users = () => {
                       onChange={handleInputChange}
                       className="w-full border border-gray-300 rounded px-3 py-2"
                     />
-                  </div>
+                  </div>modal
+
+
+                  
                   <div>
                     <label
                       className="block mb-1 font-semibold"

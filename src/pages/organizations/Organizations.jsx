@@ -1,390 +1,221 @@
+import React, { useState } from 'react';
+import CreateOrganizationModal from './CreateOrganizationModal';
 
-import React, { useState, useEffect, useRef } from "react";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import Skeleton from "react-loading-skeleton";
-import "react-loading-skeleton/dist/skeleton.css";
-import { Search, MoreVertical, InfoIcon } from "lucide-react";
+const organizationsData = [
+  {
+    name: 'Escrow Courier Networks Limited',
+    owner: 'Lorna Chepkirui',
+    ownerEmail: 'lorna@tililtech.com',
+    seats: 4,
+    plan: 'Pro',
+    nextBillingDate: 'Not Set',
+    lastUpdated: '05-Jun-25 11:45',
+  },
+  {
+    name: 'Maboneng',
+    owner: 'Lorna Chepkirui',
+    ownerEmail: 'lorna@tililtech.com',
+    seats: 2,
+    plan: 'Pro',
+    nextBillingDate: 'Not Set',
+    lastUpdated: '04-Jun-25 22:45',
+  },
+  {
+    name: 'Ariya Finergy TZ',
+    owner: 'Gloria Maruti',
+    ownerEmail: 'gloria@ariyafinergy.com',
+    seats: 3,
+    plan: 'Enterprise',
+    nextBillingDate: 'Not Set',
+    lastUpdated: '20-May-25 16:46',
+  },
+  {
+    name: 'Ariya Finergy UG',
+    owner: 'Gloria Maruti',
+    ownerEmail: 'gloria@ariyafinergy.com',
+    seats: 3,
+    plan: 'Enterprise',
+    nextBillingDate: 'Not Set',
+    lastUpdated: '25-Mar-25 13:56',
+  },
+  {
+    name: 'Ariya Finergy KE',
+    owner: 'Lorna Chepkirui',
+    ownerEmail: 'lorna@tililtech.com',
+    seats: 2,
+    plan: 'Enterprise',
+    nextBillingDate: 'Not Set',
+    lastUpdated: '25-Mar-25 08:51',
+  },
+  {
+    name: 'Tilil Technologies',
+    owner: 'Jacob Petro',
+    ownerEmail: 'jacob@tililtech.com',
+    seats: 6,
+    plan: 'Enterprise',
+    nextBillingDate: 'Not Set',
+    lastUpdated: '22-May-25 12:49',
+  },
+  {
+    name: 'Biovision Africa Trust',
+    owner: 'Emmanuel Kimulu',
+    ownerEmail: 'ekimulu@biovisionafrica.org',
+    seats: 3,
+    plan: 'Enterprise',
+    nextBillingDate: 'Not Set',
+    lastUpdated: '12-Jun-25 09:57',
+  },
+  {
+    name: 'Sanlam Kenya PLC',
+    owner: 'Sarah Ngii Maweu',
+    ownerEmail: 'smaweu@sanlam.co.ke',
+    seats: 1,
+    plan: 'Not Set',
+    nextBillingDate: 'Not Set',
+    lastUpdated: '17-Feb-25 05:54',
+  },
+  {
+    name: 'FAM LIMITED',
+    owner: 'Jacob Petro',
+    ownerEmail: 'jacob@tililtech.com',
+    seats: 6,
+    plan: 'Enterprise',
+    nextBillingDate: 'Not Set',
+    lastUpdated: '16-Feb-25 11:48',
+  },
+  {
+    name: 'Tilil',
+    owner: '0',
+    ownerEmail: '',
+    seats: 'Not Set',
+    plan: 'Not Set',
+    nextBillingDate: '16-Feb-25 11:40',
+    lastUpdated: '',
+  },
+];
 
-const Organization = () => {
-  const [organizations, setOrganizations] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [menuOpenId, setMenuOpenId] = useState(null);
-  const [modalOpen, setModalOpen] = useState(false);
+const PlanBadge = ({ plan }) => {
+  const baseClasses = 'text-xs px-2 py-1 rounded';
+  const planColors = {
+    Pro: 'bg-blue-200 text-blue-800',
+    Enterprise: 'bg-indigo-200 text-indigo-800',
+    'Not Set': 'bg-gray-200 text-gray-600',
+  };
+  return (
+    <span className={`${baseClasses} ${planColors[plan] || planColors['Not Set']}`}>
+      {plan}
+    </span>
+  );
+};
 
-  const [newOrg, setNewOrg] = useState({
-    name: "",
-    owner: "",
-    email: "",
-    seats: "",
-    plan: "",
-    billingDate: "",
-    updated: "",
-  });
+const Organizations = () => {
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
 
-  const menuRef = useRef(null);
-
-  useEffect(() => {
-    setLoading(true);
-    // Dummy data for organizations
-    const dummyData = [
-      {
-        id: 1,
-        name: "Acme Corp",
-        owner: "John Doe",
-        email: "john.doe@acme.com",
-        seats: 10,
-        plan: "Premium",
-        billingDate: "2024-07-01",
-        updated: "2024-06-15",
-      },
-      {
-        id: 2,
-        name: "Beta LLC",
-        owner: "Jane Smith",
-        email: "jane.smith@beta.com",
-        seats: 5,
-        plan: "Standard",
-        billingDate: "2024-07-10",
-        updated: "2024-06-10",
-      },
-      {
-        id: 3,
-        name: "Gamma Inc",
-        owner: "Alice Johnson",
-        email: "alice.johnson@gamma.com",
-        seats: 20,
-        plan: "Enterprise",
-        billingDate: "2024-07-05",
-        updated: "2024-06-12",
-      },
-    ];
-    setOrganizations(dummyData);
-    setLoading(false);
-  }, []);
-
-  // Close menu on outside click
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
-        setMenuOpenId(null);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
-
-  const handleMenuToggle = (id) => {
-    setMenuOpenId(menuOpenId === id ? null : id);
+  const handleOpenModal = () => {
+    setShowCreateModal(true);
   };
 
-  const handleViewEdit = (organization) => {
-    toast.info(`View/Edit organization: ${organization.name}`);
-    setMenuOpenId(null);
+  const handleCloseModal = () => {
+    setShowCreateModal(false);
   };
 
-  const handleDelete = (organization) => {
-    if (
-      window.confirm(`Are you sure you want to delete ${organization.name}?`)
-    ) {
-      setOrganizations((prev) =>
-        prev.filter((org) => org.id !== organization.id)
-      );
-      toast.success(`Deleted organization: ${organization.name}`);
-    }
-    setMenuOpenId(null);
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setNewOrg((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleAddOrganization = () => {
-    if (!newOrg.name || !newOrg.owner || !newOrg.email) {
-      toast.error("Please fill in required fields: Name, Owner, Email");
-      return;
-    }
-    const newOrganization = {
-      ...newOrg,
-      id: Date.now(),
-      seats: Number(newOrg.seats) || 0,
-      updated: new Date().toISOString().split("T")[0],
-    };
-    setOrganizations((prev) => [...prev, newOrganization]);
-    setModalOpen(false);
-    setNewOrg({
-      name: "",
-      owner: "",
-      email: "",
-      seats: "",
-      plan: "",
-      billingDate: "",
-      updated: "",
-    });
-    toast.success("Organization added successfully");
-  };
+  const filteredOrganizations = organizationsData.filter((org) =>
+    org.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-4">
-      <ToastContainer />
-      {/* Header + Button */}
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl">Organizations</h1>
+    <div className="p-6">
+      <div className="flex justify-between items-center mb-6">
+        <div>
+          <h1 className="text-2xl font-bold">Organizations</h1>
+          <p className="text-gray-600 flex items-center mt-1 text-sm">
+            <svg
+              className="w-4 h-4 mr-2 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z"
+              ></path>
+            </svg>
+            Manage Organization Accounts
+          </p>
+        </div>
         <button
-          className="bg-[#5857A1] text-white px-4 py-2 rounded-md hover:bg-[#4847a0]"
-          onClick={() => setModalOpen(true)}
+          onClick={handleOpenModal}
+          className="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700"
         >
           Add Organization
         </button>
       </div>
 
-      {/* Modal */}
-      {modalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-start pt-20 z-50">
-          <div className="bg-white rounded-lg shadow-lg w-full max-w-3xl p-6 relative">
-            <button
-              className="absolute top-3 right-3 text-gray-600 hover:text-gray-900"
-              onClick={() => setModalOpen(false)}
-              aria-label="Close modal"
-            >
-              &#x2715;
-            </button>
-            <h2 className="text-xl font-semibold mb-4">Create Organization</h2>
-            <p className="text-gray-600 text-sm mb-6">Create Organization</p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleAddOrganization();
-              }}
-              className="space-y-6"
-            >
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <label className="block mb-1 font-semibold" htmlFor="name">
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    value={newOrg.name}
-                    onChange={handleInputChange}
-                    className="w-full border border-gray-300 rounded px-3 py-2"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block mb-1 font-semibold" htmlFor="plan">
-                    Subscription Plan
-                  </label>
-                  <select
-                    id="plan"
-                    name="plan"
-                    value={newOrg.plan}
-                    onChange={handleInputChange}
-                    className="w-full border border-gray-300 rounded px-3 py-2"
-                  >
-                    <option value="">Select option</option>
-                    <option value="Premium">Premium</option>
-                    <option value="Standard">Standard</option>
-                    <option value="Enterprise">Enterprise</option>
-                  </select>
-                </div>
-              </div>
+      <input
+        type="text"
+        placeholder="Search organizations"
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        className="mb-4 w-full max-w-sm rounded border border-gray-300 px-4 py-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      />
 
-              <div>
-                <label className="block mb-1 font-semibold" htmlFor="owner">
-                  Owner
-                </label>
-                <input
-                  id="owner"
-                  name="owner"
-                  type="text"
-                  value={newOrg.owner}
-                  onChange={handleInputChange}
-                  className="w-full border border-gray-300 rounded px-3 py-2"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block mb-1 font-semibold" htmlFor="email">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={newOrg.email}
-                  onChange={handleInputChange}
-                  className="w-full border border-gray-300 rounded px-3 py-2"
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <label className="block mb-1 font-semibold" htmlFor="seats">
-                    Seats
-                  </label>
-                  <input
-                    id="seats"
-                    name="seats"
-                    type="number"
-                    min="0"
-                    value={newOrg.seats}
-                    onChange={handleInputChange}
-                    className="w-full border border-gray-300 rounded px-3 py-2"
-                  />
-                </div>
-                <div>
-                  <label
-                    className="block mb-1 font-semibold"
-                    htmlFor="billingDate"
-                  >
-                    Next Billing Date
-                  </label>
-                  <input
-                    id="billingDate"
-                    name="billingDate"
-                    type="date"
-                    value={newOrg.billingDate}
-                    onChange={handleInputChange}
-                    className="w-full border border-gray-300 rounded px-3 py-2"
-                  />
-                </div>
-              </div>
-
-              <div className="flex justify-end">
-                <button
-                  type="submit"
-                  className="bg-[#5857A1] text-white px-6 py-2 rounded hover:bg-[#4847a0]"
-                >
-                  Save
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Manage organization Accounts */}
-      <div className="flex items-center space-x-2 text-gray-500 text-sm">
-        <InfoIcon className="inline-block w-4 h-4 border-gray-400 rounded-full" />
-        <span>Manage Organization Accounts</span>
-      </div>
-
-      {/* Search Input */}
-      <div className="relative w-full md:w-1/3">
-        <input
-          type="text"
-          placeholder="Search organizations"
-          className="w-full pl-10 pr-4 py-2 shadow border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#5857A1]"
-        />
-        <Search className="absolute top-2.5 left-3 text-gray-400" size={18} />
-      </div>
-
-      {/* Table */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm text-left whitespace-nowrap">
-          <thead className="bg-[#5857A1] text-white text-sm">
+      <div className="overflow-x-auto rounded-lg border border-gray-200">
+        <table className="min-w-full divide-y divide-gray-200 text-sm">
+          <thead className="bg-indigo-700 text-white">
             <tr>
-              <th className="px-4 py-3">Name</th>
-              <th className="px-4 py-3">Owner</th>
-              <th className="px-4 py-3">Owner Email</th>
-              <th className="px-4 py-3">Seats</th>
-              <th className="px-4 py-3">Plan</th>
-              <th className="px-4 py-3">Next Billing Date</th>
-              <th className="px-4 py-3">Last Updated</th>
-              <th className="px-4 py-3"></th>
+              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Name</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Owner</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Owner Email</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Seats</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Plan</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Next Billing Date</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Last Updated</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold"></th>
             </tr>
           </thead>
-          <>
-            {loading ? (
-              <tbody>
-                <tr>
-                  <td colSpan="8">
-                    <Skeleton count={10} height={40} />
-                  </td>
-                </tr>
-              </tbody>
-            ) : organizations.length === 0 ? (
-              <tbody>
-                <tr>
-                  <td colSpan="8" className="text-center py-4 text-gray-500">
-                    Table empty
-                  </td>
-                </tr>
-              </tbody>
-            ) : (
-              <tbody className="bg-white text-gray-700">
-                {organizations.map((organization) => (
-                  <tr
-                    key={organization.id || organization.name}
-                    className="border-t border-gray-200"
-                  >
-                    <td className="px-4 py-3">{organization.name}</td>
-                    <td className="px-4 py-3">{organization.owner}</td>
-                    <td className="px-4 py-3">{organization.email}</td>
-                    <td className="px-4 py-3">{organization.seats}</td>
-                    <td className="px-4 py-3">
-                      <span className="bg-blue-100 text-blue-800 px-2 py-1 text-xs rounded">
-                        {organization.plan}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className="bg-blue-100 text-blue-800 px-2 py-1 text-xs rounded">
-                        {organization.billingDate}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">{organization.updated}</td>
-                    <td className="px-4 py-3 relative" ref={menuRef}>
-                      <MoreVertical
-                        size={18}
-                        className="text-gray-500 cursor-pointer"
-                        onClick={() =>
-                          handleMenuToggle(organization.id || organization.name)
-                        }
+          <tbody className="divide-y divide-gray-200 bg-white">
+            {filteredOrganizations.map((org, idx) => (
+              <tr key={idx} className="hover:bg-gray-50">
+                <td className="whitespace-nowrap px-4 py-3">{org.name}</td>
+                <td className="whitespace-nowrap px-4 py-3">{org.owner}</td>
+                <td className="whitespace-nowrap px-4 py-3">{org.ownerEmail}</td>
+                <td className="whitespace-nowrap px-4 py-3">{org.seats}</td>
+                <td className="whitespace-nowrap px-4 py-3">
+                  <PlanBadge plan={org.plan} />
+                </td>
+                <td className="whitespace-nowrap px-4 py-3">{org.nextBillingDate}</td>
+                <td className="whitespace-nowrap px-4 py-3">{org.lastUpdated}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-right">
+                  <button className="text-gray-400 hover:text-gray-600">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M6 12h.01M12 12h.01M18 12h.01"
                       />
-                      {menuOpenId ===
-                        (organization.id || organization.name) && (
-                        <div className="absolute right-0 mt-2 w-32 bg-white border border-gray-300 rounded shadow-md z-10">
-                          <ul className="py-1">
-                            <li>
-                              <button
-                                className="block w-full text-left px-4 py-2 hover:bg-gray-100"
-                                onClick={() => handleViewEdit(organization)}
-                              >
-                                View/Edit
-                              </button>
-                            </li>
-                            <li>
-                              <button
-                                className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600"
-                                onClick={() => handleDelete(organization)}
-                              >
-                                Delete
-                              </button>
-                            </li>
-                          </ul>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            )}
-          </>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
         </table>
       </div>
+
+      {showCreateModal && <CreateOrganizationModal onBack={handleCloseModal} />}
     </div>
   );
 };
 
-export default Organization;
+export default Organizations;
