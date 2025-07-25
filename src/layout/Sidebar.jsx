@@ -73,7 +73,7 @@ const Sidebar = () => {
         <SidebarLink
           icon={<RiBuilding2Line size={20} />}
           label="Organizations"
-          to="/organization"
+          to="/organizations"
           active={activePath === "/organization"}
         />
         <SidebarLink

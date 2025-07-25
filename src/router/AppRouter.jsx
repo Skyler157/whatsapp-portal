@@ -26,6 +26,7 @@ const AppRouter = () => {
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="organizations" element={<Organizations />} />
+        <Route path="organizations/create" element={<Organizations />} />
         <Route path="users" element={<Users />} />
         <Route path="billing" element={<Billing />} />
         <Route path="support-desk" element={<SupportDesk />} />

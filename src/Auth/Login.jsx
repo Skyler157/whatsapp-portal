@@ -7,8 +7,6 @@ const Login = () => {
 
   const handleLoginSubmit = (e) => {
     e.preventDefault();
-    // Here you would normally validate credentials and login
-    // For demo, just show the channel selection modal
     setShowChannelModal(true);
   };
 
