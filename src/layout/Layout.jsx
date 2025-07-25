@@ -1,4 +1,4 @@
-import Sidebar from './sidebar';
+import Sidebar from '../layout/Sidebar';
 import { Outlet } from 'react-router-dom';
 
 const Layout = () => (
