@@ -39,39 +39,31 @@ const Login = () => {
           </p>
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleLoginSubmit}>
-          <div className="relative z-0 w-full group">
+          <div className="mt-4">
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              Email
+            </label>
             <input
               type="email"
               name="email"
               id="email"
-              className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-400 appearance-none focus:outline-none focus:ring-0 focus:border-gray-600 peer"
-              placeholder=" "
+              placeholder=""
+              className="block w-full rounded-md border border-gray-300 py-2 px-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               required
-              autoComplete="email"
             />
-            <label
-              htmlFor="email"
-              className="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-gray-800"
-            >
-              Email address
-            </label>
           </div>
-          <div className="relative z-0 w-full group mt-6">
+          <div className="mt-4">
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              Password
+            </label>
             <input
               type="password"
               name="password"
               id="password"
-              className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-400 appearance-none focus:outline-none focus:ring-0 focus:border-gray-600 peer"
-              placeholder=" "
+              placeholder=""
+              className="block w-full rounded-md border border-gray-300 py-2 px-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               required
-              autoComplete="current-password"
             />
-            <label
-              htmlFor="password"
-              className="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-gray-800"
-            >
-              Password
-            </label>
           </div>
 
           <div className="flex items-center justify-between mt-4">
@@ -80,25 +72,23 @@ const Login = () => {
                 id="remember_me"
                 name="remember_me"
                 type="checkbox"
-                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+                className="h-4 w-4 accent-indigo-600 focus:ring-indigo-800 border-gray-300 rounded"
               />
               <label
                 htmlFor="remember_me"
-                className="ml-2 block text-sm text-gray-900"
+                className="ml-2 block text-sm text-gray-500"
               >
                 Remember me
               </label>
             </div>
 
-            <div className="text-sm text-gray-500 font-medium">
+            <div className="text-sm text-gray-700 font-medium">
               Forgot password?
-              <Link
-                to="/reset"
-                className=" hover:text-indigo-500 ml-1 underline"
-              >
-                Yeah
+              <Link to="/reset" className="ml-2 text-indigo-600 hover:text-indigo-800 underline">
+                Reset
               </Link>
             </div>
+
           </div>
 
           <div className="mt-6">
