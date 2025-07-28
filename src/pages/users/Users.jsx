@@ -160,6 +160,8 @@ const Users = () => {
     toast.success("User added successfully");
   };
 
+  const [showOrgField, setShowOrgField] = useState(false);
+
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-4">
       {/* <ToastContainer /> */}
@@ -344,7 +346,29 @@ const Users = () => {
                   <h3 className="text-sm mt-3">Organization</h3>
                 </div>
                 <div className="w-3/5">
-                  <div className="grid grid-cols-1 gap-6">checkbox here</div>
+                  <div className="grid grid-cols-1 gap-6">
+                    {/* ✅ Checkbox */}
+                    <label className="flex items-center space-x-2">
+                      <input
+                        type="checkbox"
+                        checked={showOrgField}
+                        onChange={(e) => setShowOrgField(e.target.checked)}
+                        className="form-checkbox h-4 w-4 text-blue-600"
+                      />
+                      <span className="text-sm">Create Organization</span>
+                    </label>
+                    {showOrgField && (
+                      <div>
+                        <label className="block mb-1" htmlFor="orgName">Organization Name</label>
+                        <input
+                          type="text"
+                          // placeholder="Enter organization name"
+                          className="border border-gray-300 rounded px-3 py-2 w-full"
+                          required
+                        />
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
 
