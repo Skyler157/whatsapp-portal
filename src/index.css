@@ -12,3 +12,7 @@
   font-style: normal;
   /* font-size:small; */
 }
+
+.custom-phone-input {
+  width: 100% !important;
+}
