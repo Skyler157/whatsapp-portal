@@ -1,4 +1,4 @@
-import React from "react";
+ import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "../layout/Layout";
 import Dashboard from "../pages/dashboard/Dashboard";
@@ -17,20 +17,21 @@ import TicketDetails from "../pages/supportDesk/TicketDetails";
 import Login from "../Auth/Login";
 import Reset from "../Auth/Reset";
 import Logon from "../Auth/Logon";
+import MultiChannelDashboard from "../pages/Test";
 
 
 const AppRouter = () => {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
-        <Route index element={<Navigate to="dashboard" replace />} />
+         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="organizations" element={<Organizations />} />
         <Route path="organizations/create" element={<Organizations />} />
         <Route path="users" element={<Users />} />
         <Route path="billing" element={<Billing />} />
         <Route path="support-desk" element={<SupportDesk />} />
-        <Route path="support-desk/ticket/:id" element={<TicketDetails />} />
+        <Route path="support-desk/ticket/:id" element={<TicketDetails />} /> 
         <Route path="team" element={<Team />} />
         <Route path="roles" element={<Roles />} />
         <Route path="roles/create" element={<CreateRole />} />
@@ -38,6 +39,10 @@ const AppRouter = () => {
         <Route path="faqs" element={<Faqs />} />
         <Route path="reviews" element={<Reviews />} />
         <Route path="settings" element={<Settings />} />
+
+        <Route path="channel" element={<MultiChannelDashboard />} /> 
+  
+
       </Route>
       {/* Redirect any unknown routes to /dashboard */}
       {/* <Route path="/" element={<Navigate to="/dashboard" replace />} /> */}
