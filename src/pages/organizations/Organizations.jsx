@@ -1,8 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import CreateOrganizationModal from './CreateOrganizationModal';
+import EditOrganizationModal from './EditOrganizationModal';
+import ConfirmDeleteModal from './DeleteModal';
+
+
 
 const organizationsData = [
   {
+    id: 1,
     name: 'Escrow Courier Networks Limited',
     owner: 'Lorna Chepkirui',
     ownerEmail: 'lorna@tililtech.com',
@@ -12,6 +17,7 @@ const organizationsData = [
     lastUpdated: '05-Jun-25 11:45',
   },
   {
+    id: 2,
     name: 'Maboneng',
     owner: 'Lorna Chepkirui',
     ownerEmail: 'lorna@tililtech.com',
@@ -21,6 +27,7 @@ const organizationsData = [
     lastUpdated: '04-Jun-25 22:45',
   },
   {
+    id: 3,
     name: 'Ariya Finergy TZ',
     owner: 'Gloria Maruti',
     ownerEmail: 'gloria@ariyafinergy.com',
@@ -30,6 +37,7 @@ const organizationsData = [
     lastUpdated: '20-May-25 16:46',
   },
   {
+    id: 4,
     name: 'Ariya Finergy UG',
     owner: 'Gloria Maruti',
     ownerEmail: 'gloria@ariyafinergy.com',
@@ -39,6 +47,7 @@ const organizationsData = [
     lastUpdated: '25-Mar-25 13:56',
   },
   {
+    id: 5,
     name: 'Ariya Finergy KE',
     owner: 'Lorna Chepkirui',
     ownerEmail: 'lorna@tililtech.com',
@@ -48,6 +57,7 @@ const organizationsData = [
     lastUpdated: '25-Mar-25 08:51',
   },
   {
+    id: 6,
     name: 'Tilil Technologies',
     owner: 'Jacob Petro',
     ownerEmail: 'jacob@tililtech.com',
@@ -57,6 +67,7 @@ const organizationsData = [
     lastUpdated: '22-May-25 12:49',
   },
   {
+    id: 7,
     name: 'Biovision Africa Trust',
     owner: 'Emmanuel Kimulu',
     ownerEmail: 'ekimulu@biovisionafrica.org',
@@ -66,6 +77,7 @@ const organizationsData = [
     lastUpdated: '12-Jun-25 09:57',
   },
   {
+    id: 8,
     name: 'Sanlam Kenya PLC',
     owner: 'Sarah Ngii Maweu',
     ownerEmail: 'smaweu@sanlam.co.ke',
@@ -75,6 +87,7 @@ const organizationsData = [
     lastUpdated: '17-Feb-25 05:54',
   },
   {
+    id: 9,
     name: 'FAM LIMITED',
     owner: 'Jacob Petro',
     ownerEmail: 'jacob@tililtech.com',
@@ -82,15 +95,6 @@ const organizationsData = [
     plan: 'Enterprise',
     nextBillingDate: 'Not Set',
     lastUpdated: '16-Feb-25 11:48',
-  },
-  {
-    name: 'Tilil',
-    owner: '0',
-    ownerEmail: '',
-    seats: 'Not Set',
-    plan: 'Not Set',
-    nextBillingDate: '16-Feb-25 11:40',
-    lastUpdated: '',
   },
 ];
 
@@ -108,16 +112,53 @@ const PlanBadge = ({ plan }) => {
   );
 };
 
+const DropdownMenu = ({ onEdit, onDelete }) => (
+  <div
+    className="absolute right-0 mt-2 w-32 bg-white border border-gray-200 rounded shadow-lg z-50"
+    onClick={(e) => e.stopPropagation()}
+  >
+    <button onClick={onEdit} className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-100">
+      View / Edit
+    </button>
+    <button onClick={onDelete} className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+      Delete
+    </button>
+  </div>
+);
+
 const Organizations = () => {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [dropdownOpen, setDropdownOpen] = useState(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
 
-  const handleOpenModal = () => {
-    setShowCreateModal(true);
+
+  const handleOpenModal = () => setShowCreateModal(true);
+  const handleCloseModal = () => setShowCreateModal(false);
+
+  const handleEdit = (org) => {
+    setEditingOrg(org);
+    setDropdownOpen(null);
+  };
+  const [editingOrg, setEditingOrg] = useState(null);
+
+
+
+  const handleDelete = (id) => {
+    setConfirmDeleteId(id);
+    setDropdownOpen(null);
   };
 
-  const handleCloseModal = () => {
-    setShowCreateModal(false);
+  const confirmDelete = () => {
+    alert(`Deleting organization ID: ${confirmDeleteId}`);
+    setConfirmDeleteId(null);
+  };
+
+  const cancelDelete = () => setConfirmDeleteId(null);
+
+
+  const toggleDropdown = (id) => {
+    setDropdownOpen(dropdownOpen === id ? null : id);
   };
 
   const filteredOrganizations = organizationsData.filter((org) =>
@@ -142,7 +183,7 @@ const Organizations = () => {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z"
-              ></path>
+              />
             </svg>
             Manage Organization Accounts
           </p>
@@ -163,34 +204,41 @@ const Organizations = () => {
         className="mb-4 w-full max-w-sm rounded border border-gray-300 px-4 py-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
       />
 
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-gray-200 relative">
         <table className="min-w-full divide-y divide-gray-200 text-sm">
-          <thead className="bg-indigo-700 text-white">
+          <thead className="bg-[#5857A1] text-white text-sm">
             <tr>
-              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Name</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Owner</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Owner Email</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Seats</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Plan</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Next Billing Date</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold">Last Updated</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left font-semibold"></th>
+              <th className="px-4 py-3 text-left font-semibold">Name</th>
+              <th className="px-4 py-3 text-left font-semibold">Owner</th>
+              <th className="px-4 py-3 text-left font-semibold">Owner Email</th>
+              <th className="px-4 py-3 text-left font-semibold">Seats</th>
+              <th className="px-4 py-3 text-left font-semibold">Plan</th>
+              <th className="px-4 py-3 text-left font-semibold">Next Billing Date</th>
+              <th className="px-4 py-3 text-left font-semibold">Last Updated</th>
+              <th className="px-4 py-3 text-left font-semibold"></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
-            {filteredOrganizations.map((org, idx) => (
-              <tr key={idx} className="hover:bg-gray-50">
-                <td className="whitespace-nowrap px-4 py-3">{org.name}</td>
-                <td className="whitespace-nowrap px-4 py-3">{org.owner}</td>
-                <td className="whitespace-nowrap px-4 py-3">{org.ownerEmail}</td>
-                <td className="whitespace-nowrap px-4 py-3">{org.seats}</td>
-                <td className="whitespace-nowrap px-4 py-3">
+            {filteredOrganizations.map((org) => (
+              <tr key={org.id} className="hover:bg-gray-50 relative">
+                <td className="px-4 py-3">{org.name}</td>
+                <td className="px-4 py-3">{org.owner}</td>
+                <td className="px-4 py-3">{org.ownerEmail}</td>
+                <td className="px-4 py-3">{org.seats}</td>
+                <td className="px-4 py-3">
                   <PlanBadge plan={org.plan} />
                 </td>
-                <td className="whitespace-nowrap px-4 py-3">{org.nextBillingDate}</td>
-                <td className="whitespace-nowrap px-4 py-3">{org.lastUpdated}</td>
-                <td className="whitespace-nowrap px-4 py-3 text-right">
-                  <button className="text-gray-400 hover:text-gray-600">
+                <td className="py-3 px-4 text-sm text-gray-700">
+                  <span className="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded">
+                    Not Set
+                  </span>
+                </td>
+                <td className="px-4 py-3">{org.lastUpdated}</td>
+                <td className="px-4 py-3 relative">
+                  <button
+                    onClick={() => toggleDropdown(org.id)}
+                    className="hover:text-black text-gray-600"
+                  >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className="h-5 w-5"
@@ -199,13 +247,16 @@ const Organizations = () => {
                       stroke="currentColor"
                       strokeWidth="2"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M6 12h.01M12 12h.01M18 12h.01"
-                      />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 12h.01M12 12h.01M18 12h.01" />
                     </svg>
                   </button>
+
+                  {dropdownOpen === org.id && (
+                    <DropdownMenu
+                      onEdit={() => handleEdit(org)}
+                      onDelete={() => handleDelete(org.id)}
+                    />
+                  )}
                 </td>
               </tr>
             ))}
@@ -214,6 +265,21 @@ const Organizations = () => {
       </div>
 
       {showCreateModal && <CreateOrganizationModal onBack={handleCloseModal} />}
+
+      {editingOrg && (
+        <EditOrganizationModal
+          organization={editingOrg}
+          onClose={() => setEditingOrg(null)}
+        />
+      )}
+
+
+      <ConfirmDeleteModal
+        isOpen={confirmDeleteId !== null}
+        onClose={cancelDelete}
+        onConfirm={confirmDelete}
+      />
+
     </div>
   );
 };
