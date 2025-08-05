@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const CreateOrganizationModal = ({ onBack }) => {
+const CreateOrganizationModal = ({ onBack, onSave }) => {
   const [activeTab, setActiveTab] = useState("addUser");
   const [formData, setFormData] = useState({
     name: "",
@@ -32,7 +32,9 @@ const CreateOrganizationModal = ({ onBack }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
+
+    onSave(formData);
+    onBack(); 
   };
 
   return (
@@ -95,7 +97,6 @@ const CreateOrganizationModal = ({ onBack }) => {
             <hr className="my-6 border-gray-200" />
           </div>
 
-          {/* User Details */}
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-700 mb-1">
               User Details

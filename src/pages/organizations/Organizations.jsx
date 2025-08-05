@@ -98,6 +98,8 @@ const organizationsData = [
   },
 ];
 
+
+
 const PlanBadge = ({ plan }) => {
   const baseClasses = 'text-xs px-2 py-1 rounded';
   const planColors = {
@@ -127,22 +129,44 @@ const DropdownMenu = ({ onEdit, onDelete }) => (
 );
 
 const Organizations = () => {
+  const [organizations, setOrganizations] = useState(organizationsData);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
 
 
+  const createOrganization = (newOrg) => {
+  const id = Date.now(); 
+  const newOrganization = {
+    ...newOrg,
+    id,
+    lastUpdated: new Date().toLocaleString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    }),
+    nextBillingDate: 'Not Set',
+    seats: 1, 
+    owner: `${newOrg.firstName} ${newOrg.lastName}`,
+    ownerEmail: newOrg.email,
+  };
+
+  setOrganizations((prev) => [...prev, newOrganization]);
+};
+
   const handleOpenModal = () => setShowCreateModal(true);
   const handleCloseModal = () => setShowCreateModal(false);
+
+
+  const [editingOrg, setEditingOrg] = useState(null);
 
   const handleEdit = (org) => {
     setEditingOrg(org);
     setDropdownOpen(null);
   };
-  const [editingOrg, setEditingOrg] = useState(null);
-
-
 
   const handleDelete = (id) => {
     setConfirmDeleteId(id);
@@ -161,9 +185,10 @@ const Organizations = () => {
     setDropdownOpen(dropdownOpen === id ? null : id);
   };
 
-  const filteredOrganizations = organizationsData.filter((org) =>
+  const filteredOrganizations = organizations.filter((org) =>
     org.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
 
   return (
     <div className="p-6">
@@ -237,11 +262,11 @@ const Organizations = () => {
                 <td className="px-4 py-3 relative">
                   <button
                     onClick={() => toggleDropdown(org.id)}
-                    className="hover:text-black text-gray-600"
+                    className="hover:text-black text-gray-700 p-2"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className="h-5 w-5"
+                      className="h-7 w-7"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -250,6 +275,7 @@ const Organizations = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 12h.01M12 12h.01M18 12h.01" />
                     </svg>
                   </button>
+
 
                   {dropdownOpen === org.id && (
                     <DropdownMenu
@@ -264,12 +290,24 @@ const Organizations = () => {
         </table>
       </div>
 
-      {showCreateModal && <CreateOrganizationModal onBack={handleCloseModal} />}
+      {showCreateModal && (
+        <CreateOrganizationModal
+          onBack={() => setShowCreateModal(false)}
+          onSave={createOrganization}
+        />
+      )}
+
 
       {editingOrg && (
         <EditOrganizationModal
           organization={editingOrg}
-          onClose={() => setEditingOrg(null)}
+          onBack={() => setEditingOrg(null)}
+          onSave={(updatedOrg) => {
+            setOrganizations(orgs =>
+              orgs.map(org => org.id === updatedOrg.id ? updatedOrg : org)
+            );
+            setEditingOrg(null);
+          }}
         />
       )}
 
