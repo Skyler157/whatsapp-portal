@@ -30,7 +30,7 @@ const SupportDesk = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-4">
+    <div className=" space-y-4">
       <div className="flex justify-between items-center">
         <h1 className="text-xl">Support Tickets</h1>
         <button className="bg-[#5857A1] text-white px-4 py-2 rounded-md hover:bg-[#4847a0]">

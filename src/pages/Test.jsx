@@ -397,6 +397,8 @@ const MultiChannelDashboard = () => {
           </div>
         </div>
 
+
+
         {/* Content Area */}
         <div className="flex-1 overflow-y-auto p-8">
           {renderTabContent()}

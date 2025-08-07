@@ -1,13 +1,11 @@
-import { ArrowUpRight, CalendarDays, CircleDollarSignIcon, DollarSign, DollarSignIcon, MessageCircle, MessageCircleIcon, SquareArrowOutUpRightIcon, Terminal, Ticket, TicketPercent, TicketsIcon, UsersRound } from "lucide-react";
-import DashChart from "../../components/DashChart";
-import { RiWhatsappFill } from "react-icons/ri";
+import React from "react";
+import { ArrowUpRight } from "lucide-react";
+import DashChart from "../../../components/DashChart";
+
 
 const Dashboard = () => {
   return (
-    <div className="px-6 py-10 space-y-6 max-w-7xl mx-auto">
-      <div className="text-2xl">Dashboard</div>
-      <div className="text-xl">Welcome back, Netanyahu 👋</div>
-
+    <div className="">
       <div className="flex space-x-4 mt-4">
         <button className="bg-blue-950 text-white px-4 py-2 rounded-lg">
           Add Organization
@@ -81,8 +79,8 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4 mt-6 py-9">
-        <div className="col-span-2 p-1">
+      <div className="grid grid-cols-3 gap-4 mt-6 ">
+        <div className="col-span-2 p-1 bg-white rounded-xl">
           <DashChart />
         </div>
 

@@ -77,7 +77,7 @@ const Billing = () => {
   }, []);
 
   return (
-    <div className="px-6 py-10 max-w-7xl mx-auto space-y-4">
+    <div className=" space-y-4">
       <h1 className="text-xl">Billing Logs</h1>
       <div className="flex items-center space-x-2 text-gray-500 text-sm">
         <InfoIcon className="inline-block w-4 h-4 border-gray-400 rounded-full" />
