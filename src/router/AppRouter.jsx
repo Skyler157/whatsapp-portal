@@ -66,6 +66,9 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { whatsappRoutes } from "../channels/whatsapp/Routes";
 import Index from '../layout/Index';
 import { telegramRoutes } from '../channels/telegram/routes';
+import Register from '../Auth/Register';
+import Login from '../Auth/Login';
+import Reset from '../Auth/Reset';
 
 const AppRouter = () => {
 
@@ -96,6 +99,11 @@ const AppRouter = () => {
           ))}
         </Route>
       ))}
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login  />} />
+      <Route path="/reset" element={<Reset  />} />
+
+
     </Routes>
   </BrowserRouter>
   )

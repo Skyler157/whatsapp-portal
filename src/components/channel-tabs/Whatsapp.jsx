@@ -1,16 +1,3 @@
-// import React from 'react'
-
-// const Whatsapp = () => {
-//   return (
-//     <div>Whatsapp Tabs</div>
-//   )
-// }
-
-// export default Whatsapp
-
-
-
-
 
 import { NavLink } from "react-router-dom";
 
@@ -23,6 +10,11 @@ const Whatsapp = ({ isCollapsed }) => (
         Dashboard
       </NavLink>
     </li>
+    {/* <li>
+      <NavLink to="/whatsapp/organizations" className="block py-2 px-4 hover:bg-gray-100 rounded-lg text-sm">
+        Organizations
+      </NavLink>
+    </li> */}
     {/* <li>
       <NavLink to="/whatsapp/conversations" className="block py-2 px-4 hover:bg-gray-100 rounded-lg text-sm">
         Chats

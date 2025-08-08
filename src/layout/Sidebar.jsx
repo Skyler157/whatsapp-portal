@@ -109,31 +109,17 @@ import logo from "../assets/logo.png";
 import { NavLink, useLocation } from "react-router-dom";
 import Whatsapp from "../components/channel-tabs/Whatsapp";
 import Telegram from "../components/channel-tabs/Telegram";
+import {useNavigate} from "react-router-dom";
 import { 
   MessageCircle, 
   Send, 
-  Users, 
-  BarChart3, 
-  Settings, 
-  Phone, 
-  Video, 
-  Image, 
-  FileText, 
-  Bell,
-  Activity,
-  Zap,
-  Mail,
-  Globe,
-  ChevronRight,
-  Power,
-  PowerOff ,
-  CircleDot,
-  AlignJustify
+
 } from 'lucide-react';
 
 
 const Sidebar = ({ isCollapsed ,setIsCollapsed}) => {
   const location = useLocation();
+  const navigate=useNavigate();
 
   const currentPath = location.pathname;
   let TabsComponent = null;
@@ -143,6 +129,7 @@ const Sidebar = ({ isCollapsed ,setIsCollapsed}) => {
   } else if (currentPath.startsWith("/telegram")) {
     TabsComponent = Telegram;
   } 
+  
 
   
   const channels=[
@@ -151,16 +138,27 @@ const Sidebar = ({ isCollapsed ,setIsCollapsed}) => {
       name: "Whatsapp",
       color: "bg-green-500",
       icon: <MessageCircle size={24} />,
-      active: currentPath.startsWith("/whatsapp")
+      active: currentPath.startsWith("/whatsapp"),
+      isSubscribed: true
     },
     {
       id: 2,
       name: "Telegram",
       color: "bg-blue-500",
       icon: <Send size={24} />, 
-      active: currentPath.startsWith("/telegram")
+      active: currentPath.startsWith("/telegram"),
+      isSubscribed: false
     }
   ]
+
+  const selectChannel = (channelName) => {  
+
+    if (channelName === "Whatsapp") {
+     navigate("/whatsapp");
+    } else if (channelName === "Telegram") {
+    navigate("/telegram");
+    }
+  }
 
   return (     
     <div className={`bg-white fixed top-0 left-0 h-full shadow-md z-50 transition-all duration-300  ${isCollapsed ? "w-20" : "w-60"}`}>
@@ -176,21 +174,44 @@ const Sidebar = ({ isCollapsed ,setIsCollapsed}) => {
       </button> */}
   </div>
   <h1 className="text-[#796f69] text-sm p-2">CHANNELS</h1>
-<ul className="p-3 space-y-2 border-b ">
-    {channels.map((channel) => (
-      <li key={channel.id} className={`flex justify-between  items-center px-2  py-1 rounded-md  cursor-pointer transition-colors duration-200    ${channel.active ? "bg-blue-100 border" : "hover:bg-gray-100"}`}>
-        <NavLink
-          to={`/${channel.name.toLowerCase()}`}
-          className={`flex items-center space-x-2 text-sm ${channel.active ? "text-black font-bold " : "text-gray-700"}`}
-        >
-          <span className={`${channel.color} p-0.5 rounded-md text-white`}> {channel.icon}</span>
-       
-          {!isCollapsed && <span>{channel.name}</span>}
-        </NavLink>
-          <span className={`w-2 h-2 rounded-full ${channel.active ? 'bg-green-500' : 'bg-gray-400'}`}></span>
-      </li>
-    ))}
-</ul>
+
+<div className="space-y-2 border-b  px-2 py-4">
+        {channels.map((channel) => {
+          const isDisabled = !channel.isSubscribed;
+          const buttonClasses = `
+            w-full text-start px-2 py-1 flex space-x-2 items-center rounded-md transition
+            ${
+              channel.active && channel.isSubscribed
+                ? `${channel.color} text-white`
+                : isDisabled
+                ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                : "hover:bg-gray-100 text-gray-700"
+            }
+          `;
+          const iconWrapperClasses = `
+            p-0.5 rounded-md flex items-center justify-center
+            ${
+              isDisabled
+                ? "bg-gray-400 text-gray-300"
+                : channel.color + " text-white"
+            }
+          `;
+
+          return (
+            <button
+              key={channel.id}
+              className={buttonClasses}
+              disabled={isDisabled}
+              onClick={()=>selectChannel(channel.name)}
+            >
+              <span className={iconWrapperClasses}>{channel.icon}</span>
+              <span>{channel.name}</span>
+            </button>
+          );
+        })}
+      </div>
+
+
       {TabsComponent && <TabsComponent isCollapsed={isCollapsed} />}
     </div>
   );
