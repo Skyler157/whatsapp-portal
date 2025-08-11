@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
 
-const Logon = () => {
+const Register = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-white px-4">
       <div className="max-w-md w-full space-y-8">
@@ -122,4 +122,4 @@ const Logon = () => {
   );
 };
 
-export default Logon;
+export default Register;

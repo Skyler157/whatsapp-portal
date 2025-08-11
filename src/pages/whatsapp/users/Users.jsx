@@ -163,7 +163,7 @@ const Users = () => {
   const [showOrgField, setShowOrgField] = useState(false);
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-4">
+    <div className=" space-y-4">
       {/* <ToastContainer /> */}
       {/* Header */}
       <div className="flex justify-between items-center">

@@ -46,7 +46,7 @@ const Roles = () => {
   }, []);
 
   return (
-    <div className="px-6 py-10 max-w-7xl mx-auto space-y-4">
+    <div className=" space-y-4">
       <div className="flex justify-between items-center">
         <h1 className="text-xl font-semibold">Admin Roles</h1>
         <button

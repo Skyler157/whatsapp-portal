@@ -1,230 +1,221 @@
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+// import React from "react";
 import logo from "../assets/logo.png";
-import {
-  RiShoppingBag4Line,
-  RiLogoutBoxLine,
-  RiTeamLine,
-} from "react-icons/ri";
-import {
-  PiChats,
-  PiCreditCard,
-  PiCreditCardFill,
-  PiPlayFill,
-  PiStar,
-  PiUsersThree,
-} from "react-icons/pi";
-import { MdOutlinePersonPin } from "react-icons/md";
-import { GiSettingsKnobs } from "react-icons/gi";
+// import { 
+//   MessageCircle, 
+//   Send, 
+//   Users, 
+//   BarChart3, 
+//   Settings, 
+//   Phone, 
+//   Video, 
+//   Image, 
+//   FileText, 
+//   Bell,
+//   Activity,
+//   Zap,
+//   Mail,
+//   Globe,
+//   ChevronRight,
+//   Power,
+//   PowerOff 
+// } from 'lucide-react';
 
-const SidebarLink = ({ icon, label, to, active }) => (
-  <Link
-    to={to}
-    className={`flex items-center space-x-3 px-3 py-2 rounded transition duration-150 ${
-      active
-        ? "bg-[rgb(89,86,161)] text-white font-semibold hover:bg-gray-100 hover:text-black"
-        : "hover:bg-gray-100"
-    }`}
-  >
-    {icon && <div>{icon}</div>}
-    <span>{label}</span>
-  </Link>
-);
+// import { NavLink } from "react-router-dom";
+// import {
+//   // BsFillGearFill,
+//   // BsFillGrid3X3GapFill,
+//   BsListCheck,
+//   // BsMenuButtonWideFill,
+//   BsPeopleFill,
+// } from "react-icons/bs";
+// import { FiMenu, FiHome } from "react-icons/fi";
+// import { IoGameController } from "react-icons/io5";
 
-const Sidebar = () => {
+// const menuItems = [
+//   { icon: <FiHome size={24} />, label: "Dashboard", path: "/" },
+//   { icon: <IoGameController size={24} />, label: "Games", path: "/games" },
+//   // { icon: <BsFillGrid3X3GapFill size={24} />, label: "Categories", path: "/categories" },
+//   { icon: <BsPeopleFill size={24} />, label: "Players", path: "/players" },
+//   { icon: <BsListCheck size={24} />, label: "Transactions", path: "/transactions" },
+//   // { icon: <BsMenuButtonWideFill size={24} />, label: "Reports", path: "/reports" },
+//   // { icon: <BsFillGearFill size={24} />, label: "Settings", path: "/settings" },
+// ];
+
+// const channels=[
+//   {
+//   id:1,
+//   name:"Whatsapp",
+//   color:"bg-green-500",
+//   icon:<MessageCircle size={24} />,
+//   active:true
+//   // tabs:[
+  
+//   // ]
+
+//   },
+//   {
+
+//   }
+// ]
+
+// const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
+//   return (
+//     <div
+//       className={`fixed top-0 left-0 h-screen bg-white p-4 flex flex-col transition-all duration-300 ${
+//         isCollapsed ? "w-20" : "w-60"
+//       }`}
+//     >
+      // {/* Sidebar Toggle Button */}
+      // <button
+      //   className=" p-2  flex items-center justify-between cursor-pointer"
+      //   onClick={() => setIsCollapsed(!isCollapsed)}
+      // >
+      //   {!isCollapsed && <img src={logo} alt="Logo" className="h-32 " />}
+      //   <FiMenu size={30} />
+      // </button>
+
+//       {/* Menu Items */}
+//       <ul className="flex flex-col space-y-4 ">
+//         {menuItems.map((item, index) => (
+//           <li key={index} className="relative group">
+//             <NavLink
+//               to={item.path}
+//               className={({ isActive }) =>
+//                 `flex items-center space-x-2 p-2 rounded-md transition-all duration-200 ${
+//                   isActive ? "bg-ye llow-500 text-black font-bold" : "hover:bg-gray-700"
+//                 }`
+//               }
+//             >
+//               {item.icon}
+//               {!isCollapsed && <span >{item.label}</span>}
+//             </NavLink>
+
+//             {/* Tooltip (Only visible when collapsed) */}
+//             {isCollapsed && (
+//               <span className="absolute left-12 bg-black text-white text-sm px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+//                 {item.label}
+//               </span>
+//             )}
+//           </li>
+//         ))}
+//       </ul>
+//     </div>
+//   );
+// };
+
+// export default Sidebar;
+
+
+import { NavLink, useLocation } from "react-router-dom";
+import Whatsapp from "../components/channel-tabs/Whatsapp";
+import Telegram from "../components/channel-tabs/Telegram";
+import {useNavigate} from "react-router-dom";
+import { 
+  MessageCircle, 
+  Send, 
+
+} from 'lucide-react';
+
+
+const Sidebar = ({ isCollapsed ,setIsCollapsed}) => {
   const location = useLocation();
-  const [activePath, setActivePath] = useState(location.pathname);
+  const navigate=useNavigate();
 
-  useEffect(() => {
-    setActivePath(location.pathname);
-  }, [location.pathname]);
+  const currentPath = location.pathname;
+  let TabsComponent = null;
 
-  return (
-    <div className="w-64 h-screen flex flex-col bg-white text-sm font-normal">
-      {/* Logo & Language Selector */}
-      <div className="flex items-center px-4 py-4">
-        <Link to="/dashboard">
-          <img src={logo} alt="Logo" className="w-24" />
-        </Link>
-        <div className="relative px-3">
-          🌐
-          <select
-            className="text-xs bg-transparent font-thin cursor-pointer outline-none"
-            defaultValue="EN"
-          >
-            <option value="EN">EN</option>
-            <option value="SW">FR</option>
-            <option value="SW">ESP</option>
-          </select>
-        </div>
+  if (currentPath.startsWith("/whatsapp")) {
+    TabsComponent = Whatsapp;
+  } else if (currentPath.startsWith("/telegram")) {
+    TabsComponent = Telegram;
+  } 
+  
+
+  
+  const channels=[
+    {
+      id: 1,
+      name: "Whatsapp",
+      color: "bg-green-500",
+      icon: <MessageCircle size={24} />,
+      active: currentPath.startsWith("/whatsapp"),
+      isSubscribed: true
+    },
+    {
+      id: 2,
+      name: "Telegram",
+      color: "bg-blue-500",
+      icon: <Send size={24} />, 
+      active: currentPath.startsWith("/telegram"),
+      isSubscribed: false
+    }
+  ]
+
+  const selectChannel = (channelName) => {  
+
+    if (channelName === "Whatsapp") {
+     navigate("/whatsapp");
+    } else if (channelName === "Telegram") {
+    navigate("/telegram");
+    }
+  }
+
+  return (     
+    <div className={`bg-white fixed top-0 left-0 h-full shadow-md z-50 transition-all duration-300  ${isCollapsed ? "w-20" : "w-60"}`}>
+  <div  className="p-2 border-b flex items-center justify-between cursor-pointer">
+    <img src={logo} alt=""  className="w-36 h-42"/>
+          {/* Sidebar Toggle Button */}
+          {/* <button
+        className=" p-2  flex items-center justify-between cursor-pointer"
+        onClick={() => setIsCollapsed(!isCollapsed)}
+      >
+        {!isCollapsed && <img src={logo} alt="Logo" className="h-32 " />}
+        <AlignJustify size={30} />
+      </button> */}
+  </div>
+  <h1 className="text-[#796f69] text-sm p-2">CHANNELS</h1>
+
+<div className="space-y-2 border-b  px-2 py-4">
+        {channels.map((channel) => {
+          const isDisabled = !channel.isSubscribed;
+          const buttonClasses = `
+            w-full text-start px-2 py-1 flex space-x-2 items-center rounded-md transition
+            ${
+              channel.active && channel.isSubscribed
+                ? `${channel.color} text-white`
+                : isDisabled
+                ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                : "hover:bg-gray-100 text-gray-700"
+            }
+          `;
+          const iconWrapperClasses = `
+            p-0.5 rounded-md flex items-center justify-center
+            ${
+              isDisabled
+                ? "bg-gray-400 text-gray-300"
+                : channel.color + " text-white"
+            }
+          `;
+
+          return (
+            <button
+              key={channel.id}
+              className={buttonClasses}
+              disabled={isDisabled}
+              onClick={()=>selectChannel(channel.name)}
+            >
+              <span className={iconWrapperClasses}>{channel.icon}</span>
+              <span>{channel.name}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Scrollable middle nav section */}
-      <div className="flex-1 overflow-y-auto px-4 space-y-1">
-        <SidebarLink
-          icon={
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={20}
-              height={20}
-              viewBox="0 0 24 24"
-            >
-              <path
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 19v-6.733a4 4 0 0 0-1.245-2.9L13.378 3.31a2 2 0 0 0-2.755 0L4.245 9.367A4 4 0 0 0 3 12.267V19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2"
-              ></path>
-            </svg>
-          }
-          label="Dashboard"
-          to="/dashboard"
-          active={activePath === "/dashboard"}
-        />
-        <SidebarLink
-          icon={
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={20}
-              height={20}
-              viewBox="0 0 24 24"
-            >
-              <g fill="none" fillRule="evenodd">
-                <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
-                <path
-                  fill="currentColor"
-                  d="M17 3.722v5.497l2.864.716A1.5 1.5 0 0 1 21 11.39V19a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2v-7.69a1.5 1.5 0 0 1 .83-1.343L7 8.382V6.347a1.5 1.5 0 0 1 .973-1.405l7-2.625A1.5 1.5 0 0 1 17 3.722m-2 .721l-6 2.25V19h6zm2 6.838V19h2v-7.22zm-10-.663l-2 1V19h2z"
-                ></path>
-              </g>
-            </svg>
-          }
-          label="Organizations"
-          to="/organizations"
-          active={activePath === "/organization"}
-        />
-        <SidebarLink
-          icon={<PiUsersThree size={20} />}
-          label="Users"
-          to="/users"
-          active={activePath === "/users"}
-        />
-        <SidebarLink
-          icon={<PiCreditCard size={20} />}
-          label="Billing"
-          to="/billing"
-          active={activePath === "/billing"}
-        />
-        <SidebarLink
-          icon={
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={20}
-              height={20}
-              viewBox="0 0 24 24"
-            >
-              <g
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-              >
-                <path d="M17 10.805c0-.346 0-.519.052-.673c.151-.448.55-.621.95-.803c.448-.205.672-.307.895-.325c.252-.02.505.034.721.155c.286.16.486.466.69.714c.943 1.146 1.415 1.719 1.587 2.35c.14.51.14 1.044 0 1.553c-.251.922-1.046 1.694-1.635 2.41c-.301.365-.452.548-.642.655a1.27 1.27 0 0 1-.721.155c-.223-.018-.447-.12-.896-.325c-.4-.182-.798-.355-.949-.803c-.052-.154-.052-.327-.052-.673zm-10 0c0-.436-.012-.827-.364-1.133c-.128-.111-.298-.188-.637-.343c-.449-.204-.673-.307-.896-.325c-.667-.054-1.026.402-1.41.87c-.944 1.145-1.416 1.718-1.589 2.35a2.94 2.94 0 0 0 0 1.553c.252.921 1.048 1.694 1.636 2.409c.371.45.726.861 1.363.81c.223-.018.447-.12.896-.325c.34-.154.509-.232.637-.343c.352-.306.364-.697.364-1.132z"></path>
-                <path d="M5 9c0-3.314 3.134-6 7-6s7 2.686 7 6m0 8v.8c0 1.767-1.79 3.2-4 3.2h-2"></path>
-              </g>
-            </svg>
-          }
-          label="Support Desk"
-          to="/support-desk"
-          active={
-            activePath === "/support-desk" ||
-            activePath.startsWith("/support-desk/ticket")
-          }
-        />
-        <SidebarLink
-          icon={<RiTeamLine size={20} />}
-          label="Teams"
-          to="/team"
-          active={activePath === "/team"}
-        />
 
-        <hr className="border-gray-300 my-3 w-40" />
-
-        <SidebarLink
-          icon={<MdOutlinePersonPin size={20} />}
-          label="Roles"
-          to="/roles"
-          active={activePath === "/roles"}
-        />
-        <SidebarLink
-          icon={<PiCreditCardFill size={20} />}
-          label="Subscription Plans"
-          to="/subscription-plans"
-          active={activePath === "/subscription-plans"}
-        />
-        <SidebarLink
-          icon={<PiChats size={20} />}
-          label="FAQs"
-          to="/faqs"
-          active={activePath === "/faqs"}
-        />
-        <SidebarLink
-          icon={<PiStar size={20} />}
-          label="Reviews"
-          to="/reviews"
-          active={activePath === "/reviews"}
-        />
-        <SidebarLink
-          icon={<GiSettingsKnobs size={20} />}
-          label="Settings"
-          to="/settings"
-          active={activePath === "/parameters"}
-        />
-      </div>
-
-      {/* Footer Actions */}
-      <div className="px-4 py-3 space-y-3">
-        <Link to="/addons" className="block">
-          <div className="flex items-center justify-between border-2 border-black rounded px-3 py-2 cursor-pointer">
-            <div className="flex items-center">
-              <RiShoppingBag4Line size={20} className="mr-2" />
-              <span>Addons</span>
-            </div>
-            <PiPlayFill size={10} className="ml-2" />
-          </div>
-        </Link>
-        <div className="flex items-center justify-between bg-gray-50 px-3 py-2 rounded-lg ">
-          <div className="flex items-center space-x-2">
-            {/* <PiUserBold size={40} className="bg-slate-300 rounded-xl p-3" /> */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={33}
-              height={33}
-              viewBox="0 0 24 24"
-              className="bg-slate-200 rounded-xl p-2"
-            >
-              <g fill="none" stroke="currentColor" strokeWidth={1.5}>
-                <circle cx={12} cy={6} r={4}></circle>
-                <path
-                  strokeLinecap="round"
-                  d="M19.998 18q.002-.246.002-.5c0-2.485-3.582-4.5-8-4.5s-8 2.015-8 4.5S4 22 12 22c2.231 0 3.84-.157 5-.437"
-                ></path>
-              </g>
-            </svg>
-            <div className="flex flex-col">
-              <div className=" font-semibold">User Name</div>
-              <div className="text-xs text-gray-500 hover:underline cursor-pointer">
-                View Profile
-              </div>
-            </div>
-          </div>
-          <RiLogoutBoxLine size={20} className="cursor-pointer " />
-        </div>
-      </div>
+      {TabsComponent && <TabsComponent isCollapsed={isCollapsed} />}
     </div>
   );
 };
 
 export default Sidebar;
+

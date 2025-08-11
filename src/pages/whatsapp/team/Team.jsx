@@ -35,7 +35,7 @@ const Team = () => {
   );
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className=" space-y-6">
       <div className="flex justify-between items-center">
         <h1 className="text-xl">Teams</h1>
         <button className="bg-[#5857A1] text-white px-4 py-2 rounded hover:bg-[#4847a0]">
