@@ -53,7 +53,7 @@ const EditOrganizationModal = ({ organization, onBack, onSave }) => {
             </div>
             <div className="flex gap-3">
               <button
-                className="bg-black hover:bg-gray-900 text-white text-sm px-4 py-2 rounded-md"
+                className="bg-[#5857A1] hover:bg-indigo-600 text-white text-sm px-4 py-2 rounded-md"
                 onClick={() => setShowTransactionModal(true)}
               >
                 Create Transaction
